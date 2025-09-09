@@ -1,0 +1,271 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Orbitron', 'Inter', sans-serif;
+  background-color: #222222;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: #BDC3C7;
+}
+
+header {
+  background: #2a2a2a;
+  padding: 10px;
+  border-bottom: 2px solid #22c55e;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.3); 
+}
+
+nav {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+}
+
+nav .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px; 
+}
+
+nav .logo img {
+  width: 55px;
+  filter: drop-shadow(0 0 6px #22c55e);
+}
+
+nav .company h1 {
+  font-size: 30px;
+  font-weight: 600;
+  color: #22c55e;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 0 6px rgba(34, 197, 94, 0.4);
+  margin: 0;
+  filter: drop-shadow(0 0 6px #22c55e);
+}
+
+nav .btn-login {
+  color: #ffffff;
+  background: #22c55e;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
+}
+
+nav .btn-login:hover {
+  background: #1ea24d;
+  box-shadow: 0 0 15px #22c55e;
+  transform: scale(1.03);
+}
+
+section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.flex {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.min-h-screen {
+  min-height: 70vh;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.max-w-sm {
+  max-width: 420px;
+}
+
+.p-6 {
+  padding: 28px;
+}
+
+.shadow-2xl {
+  box-shadow: 0 0 25px rgba(34, 197, 94, 0.25);
+}
+
+.rounded-2xl {
+  border-radius: 16px;
+}
+
+.text-2xl {
+  font-size: 1.8rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+
+.text-gray-800 {
+  color: #22c55e;
+  text-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.w-full.max-w-sm {
+  background: #2a2a2a;
+  border: 2px solid #22c55e40;
+  border-radius: 12px;
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.2);
+}
+
+form .w-full {
+  margin-bottom: 1rem;
+}
+
+label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+  color: #BDC3C7;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: #1f1f1f;
+  color: #e5e5e5;
+  outline: none;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+input::placeholder {
+  color: #888;
+}
+
+input:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 10px #22c55e80;
+}
+
+button {
+  background: #22c55e;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+}
+
+button:hover {
+  background: #1ea24d;
+  box-shadow: 0 0 18px #22c55e;
+  transform: scale(1.02);
+}
+
+footer {
+  background: #2a2a2a;
+  color: #BDC3C7;
+  font-size: 13px;
+  padding: 30px 20px;
+  border-top: 2px solid #22c55e;
+  box-shadow: 0 -4px 12px rgba(34,197,94,0.2);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.footer-links ul {
+  list-style: none;
+}
+
+.footer-links ul li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: #BDC3C7;
+  text-decoration: none;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.footer-links a:hover {
+  color: #22c55e;
+  text-shadow: 0 0 6px #22c55e;
+}
+
+.footer-lang select {
+  background-color: #444;
+  border: 1px solid #555;
+  color: #BDC3C7;
+  padding: 6px 10px;
+  border-radius: 5px;
+}
+
+.footer-social a img {
+  width: 26px;
+  filter: drop-shadow(0 0 4px #22c55e80);
+  transition: transform 0.3s, filter 0.3s;
+}
+
+.footer-social a img:hover {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 10px #22c55e);
+}
+
+.footer-bottom {
+  border-top: 1px solid #555;
+  margin-top: 15px;
+  padding-top: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: #BDC3C7;
+}
+
+.overlay {
+  background-color: #FFFFFF40;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+@media (max-width: 768px) {
+  nav .btn-login {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .max-w-sm {
+    padding: 20px;
+  }
+
+  .text-2xl {
+    font-size: 1.4rem;
+  }
+
+}

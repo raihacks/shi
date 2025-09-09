@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/homestatic.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+    <title>Home</title>
+</head>
+
+<body>
+    
+<header>
+
+<nav>
+      <div class="brand">
+    <div class="logo">
+      <a href="index.html" class="btn-logo"><img src="logo.png" alt="Logo" /></a>
+    </div>
+    <div class="company">
+      <a href="index.html" class="btn-brand"><h1>GET EMPLOYED</h1></a>
+    </div>
+  </div>
+  </div>
+  <div class="nav-links">
+    <a href="profile.html" class="btn-login">Profile</a>
+  </div>
+</nav>
+</header>
+
+<section>
+<h1>Recommendations</h1>
+  <div>
+    <div>
+      <button onclick="getRecommendations()">Get Recommendations</button>
+    </div>
+    <div id="output"></div>
+  </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+      <div class="footer-links">
+        <ul>
+          <li><a href="#">ABOUT</a></li>
+          <li><a href="#">CONTACT</a></li>
+          <li><a href="#">CAREERS</a></li>
+          <li><a href="#">OUR PEOPLE</a></li>
+        </ul>
+      </div>
+      <div class="footer-lang">
+        <select>
+          <option>English</option>
+          <option>Hindi</option>
+          <option>Marathi</option>
+        </select>
+      </div>
+      <div class="footer-social">
+        <a href="#"><img src="footer/facebook.png" alt="facebook" /></a>
+        <a href="#"><img src="footer/instagram.png" alt="instagram" /></a>
+        <a href="#"><img src="footer/X.png" alt="X" /></a>
+        <a href="#"><img src="footer/youtube.png" alt="youtube" /></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 - Get Employed</p>
+      <div class="footer-links">
+        <a href="#">TERMS</a>
+        <a href="#">PRIVACY</a>
+        <a href="#">COOKIES</a>
+        <a href="#">SITEMAP</a>
+      </div>
+    </div>
+</footer>
+
+<script>
+  const API_BASE = "http://127.0.0.1:8000";
+window.internshipsDb = {};
+
+async function getRecommendations() {
+  const candId = document.getElementById("candId").value;
+  if (!candId) {
+    alert("Please enter a candidate ID!");
+    return;
+  }
+  try {
+    const response = await fetch(`${API_BASE}/recommend/${candId}`);
+    const data = await response.json();
+    let html = "";
+    if (data.length === 0) {
+      html = "<p>No recommendations found for this candidate.</p>";
+    } else {
+      html = `<div>`;
+      data.forEach(rec => {
+        const job = window.internshipsDb?.[rec.internship_id];
+        html += `
+          <div>
+            <h3>${rec.title}</h3>
+            <p>${rec.organization}</p>
+            <p>${job ? job.description.substring(0, 120) + "..." : "No description"}</p>
+            <p><strong>Skills:</strong> ${job ? job.required_skills.join(", ") : "N/A"}</p>
+            <p><strong>Stipend:</strong> ${job && job.stipend ? "₹" + job.stipend : "Unpaid"}</p>
+          </div>
+        `;
+      });
+      html += "</div>";
+    }
+    document.getElementById("output").innerHTML = html;
+  } catch (err) {
+    console.error("Error fetching recommendations:", err);
+    document.getElementById("output").innerHTML = "<p>Error fetching recommendations.</p>";
+  }
+}
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Page</title>
+  <link rel="stylesheet" href="CSS/profilestatic.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Inter:wght@400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <div class="brand">
+        <div class="logo">
+            <a href="index.html" class="btn-logo"><img src="logo.png" alt="Logo" /></a>    
+        </div>
+        <div class="company">
+            <a href="index.html" class="btn-brand"><h1>GET EMPLOYED</h1></a>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="home.html" class="btn-login">Home</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="form-container">
+    <h2>Create Your Student Profile</h2>
+
+    <div class="progress-tracker" id="progressTracker"></div>
+
+    <form id="studentForm" novalidate>
+      <div class="form-step active">
+        <label>First Name
+          <input type="text" id="firstName" name="firstName" required />
+        </label>
+        <label>Middle Name
+          <input type="text" id="middleName" name="middleName" />
+        </label>
+        <label>Last Name
+          <input type="text" id="lastName" name="lastName" required />
+        </label>
+      </div>
+
+      <div class="form-step">
+        <label>Contact Number
+          <input type="tel" id="contactNumber" name="contactNumber" required pattern="[0-9]{10}" />
+        </label>
+        <label>Student EMAIL
+          <input type="text" id="studentId" name="studentId" required />
+        </label>
+        <label>Upload Student ID Card
+          <input type="file" id="idCard" name="idCard" accept="image/*,.pdf" />
+        </label>
+      </div>
+
+      <div class="form-step">
+        <label>Graduation Year
+          <select id="graduationYear" name="graduationYear" required>
+            <option value="">Select</option>
+            <option>2024</option>
+            <option>2025</option>
+            <option>2026</option>
+            <option>2027</option>
+            <option>2028</option>
+          </select>
+        </label>
+        <label>Date of Birth
+          <input type="date" id="dob" name="dob" required />
+        </label>
+        <label>Gender
+          <select id="gender" name="gender" required>
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="form-step">
+        <label>Degree
+          <select id="degreeDropdown" name="degree" required>
+            <option value="">Select Degree</option>
+            <option>BA</option>
+            <option>BSc</option>
+            <option>BCom</option>
+            <option>BE</option>
+          </select>
+        </label>
+        <label for="skillsInputGeneral">Skills</label>
+        <div class="skills-container">
+          <div id="skillsListGeneral" class="skills-list"></div>
+          <div class="skill-input">
+            <input type="text" id="skillsInputGeneral" placeholder="Add skill" />
+            <button type="button" id="addSkillBtnGeneral">+</button>
+          </div>
+        </div>
+
+        <label for="skillsInputTech">Technical Skills</label>
+        <div class="skills-container">
+          <div id="skillsListTech" class="skills-list"></div>
+          <div class="skill-input">
+            <input type="text" id="skillsInputTech" placeholder="Add skill" />
+            <button type="button" id="addSkillBtnTech">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-step">
+        <label for="skillsInputSoft">Soft Skills</label>
+          <div class="skills-container">
+            <div id="skillsListSoft" class="skills-list"></div>
+            <div class="skill-input">
+              <input type="text" id="skillsInputSoft" placeholder="Add skill" />
+              <button type="button" id="addSkillBtnSoft">+</button>
+            </div>
+          </div>
+        <label>Work/Internship Experience
+          <input type="text" id="workExperience" name="workExperience" required />
+        </label>
+        <label>Portfolio Link
+          <input type="url" id="portfolioLink" name="portfolioLink" required />
+        </label>
+      </div>
+
+      <div class="form-step">    
+                <label>Preferred Internship Domain
+                    <select id="domainDropdown" required>
+                        <option value="">Select Domain</option>
+                        <option>Software Development</option>
+                        <option>Data Analysis</option>
+                        <option>Marketing</option>
+                        <option>Finance</option>
+                        <option>Engineering</option>
+                        <option>Design</option>
+                    </select>
+                </label>
+
+                <label>Preferred Location
+                    <select id="locationDropdown" required>
+                        <option value="">Select Location</option>
+                        <option>Delhi</option>
+                        <option>Mumbai</option>
+                        <option>Bangalore</option>
+                        <option>Hyderabad</option>
+                        <option>Chennai</option>
+                        <option>Pune</option>
+                        <option>Kolkata</option>
+                        <option>Ahmedabad</option>
+                        <option>Jaipur</option>
+                        <option>Chandigarh</option>
+                        <option>Lucknow</option>
+                        <option>Bhopal</option>
+                        <option>Indore</option>
+                        <option>Patna</option>
+                        <option>Surat</option>
+                        <option>Thiruvananthapuram</option>
+                        <option>Noida</option>
+                        <option>Gurugram</option>
+                        <option>Remote</option>
+                    </select>
+                </label>
+
+                <label>Internship Mode
+                    <select>
+                        <option value="">Select</option>
+                        <option>Remote</option>
+                        <option>ON Site</option>
+                        <option>Hybird</option>                        
+                    </select>
+                </label>
+                
+            </div>
+
+            <div class="form-step">
+                <label>Category
+                    <select>
+                        <option value="">Select</option>
+                        <option>General</option>
+                        <option>OBC</option>
+                        <option>SC</option>
+                        <option>ST</option>
+                    </select>
+                </label>
+
+                <label>Last Passed Course
+                    <input type="text">
+                </label>
+
+                <label>Academic Percentage/Grade
+                    <input type="text">
+                </label>
+            </div>
+
+            <div class="form-step">
+                <label>Aadhar Number
+                    <input type="text">
+                </label>
+
+                <label>Password
+                    <input type="password" required>
+                </label>
+
+                <label>Confirm Password
+                    <input type="password" required>
+                </label>
+                <div class="checkbox">
+                  <input type="checkbox" id="confirmDetails" required />
+                  <label for="confirmDetails">I confirm the given details are correct</label>
+                </div>
+            </div>
+
+      <div class="button-container">
+        <button type="button" id="prevBtn" class="hidden">Next</button>
+        <button type="button" id="nextBtn">Proceed</button>
+        <button type="submit" id="submitBtn" class="hidden">Register</button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-links">
+        <ul>
+          <li><a href="#">ABOUT</a></li>
+          <li><a href="#">CONTACT</a></li>
+          <li><a href="#">CAREERS</a></li>
+          <li><a href="#">OUR PEOPLE</a></li>
+        </ul>
+      </div>
+      <div class="footer-lang">
+        <select>
+          <option>English</option>
+          <option>Hindi</option>
+          <option>Marathi</option>
+        </select>
+      </div>
+      <div class="footer-social">
+        <a href="#"><img src="footer/facebook.png" alt="facebook" /></a>
+        <a href="#"><img src="footer/instagram.png" alt="instagram" /></a>
+        <a href="#"><img src="footer/X.png" alt="X" /></a>
+        <a href="#"><img src="footer/youtube.png" alt="youtube" /></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 - Get Employed</p>
+      <div class="footer-links">
+        <a href="#">TERMS</a>
+        <a href="#">PRIVACY</a>
+        <a href="#">COOKIES</a>
+        <a href="#">SITEMAP</a>
+      </div>
+    </div>
+  </footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const steps = document.querySelectorAll(".form-step");
+  const tracker = document.getElementById("progressTracker");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const submitBtn = document.getElementById("submitBtn");
+  let currentStep = 0;
+
+  steps.forEach((_, i) => {
+    const stepEl = document.createElement("div");
+    stepEl.className = "progress-step" + (i === 0 ? " active" : "");
+    stepEl.textContent = i + 1;
+    tracker.appendChild(stepEl);
+  });
+  const progressSteps = tracker.querySelectorAll(".progress-step");
+
+  function updateForm() {
+    steps.forEach((step, i) => step.classList.toggle("active", i === currentStep));
+    progressSteps.forEach((p, i) => {
+      p.classList.toggle("active", i === currentStep);
+      p.classList.toggle("completed", i < currentStep);
+    });
+
+    prevBtn.classList.toggle("hidden", currentStep === 0);
+    nextBtn.classList.toggle("hidden", currentStep === steps.length - 1);
+    submitBtn.classList.toggle("hidden", currentStep !== steps.length - 1);
+  }
+
+  nextBtn.addEventListener("click", () => {
+    if (currentStep < steps.length - 1) {
+      currentStep++;
+      updateForm();
+    }
+  });
+
+  prevBtn.addEventListener("click", () => {
+    if (currentStep > 0) {
+      currentStep--;
+      updateForm();
+    }
+  });
+
+  progressSteps.forEach((step, i) => {
+    step.addEventListener("click", () => {
+      currentStep = i;
+      updateForm();
+    });
+  });
+
+  document.getElementById("studentForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    alert("Profile Submitted Successfully!");
+  });
+
+  updateForm();
+});
+document.addEventListener("DOMContentLoaded", () => {
+  function setupSkills(inputId, buttonId, listId) {
+    const skillsInput = document.getElementById(inputId);
+    const addSkillBtn = document.getElementById(buttonId);
+    const skillsList = document.getElementById(listId);
+
+    function addSkill() {
+      const skill = skillsInput.value.trim();
+      if (skill) {
+        const tag = document.createElement("div");
+        tag.className = "skill-tag";
+        tag.innerHTML = `${skill} <button type="button">&times;</button>`;
+        tag.querySelector("button").addEventListener("click", () => tag.remove());
+        skillsList.appendChild(tag);
+        skillsInput.value = "";
+      }
+    }
+
+    addSkillBtn.addEventListener("click", addSkill);
+
+    skillsInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addSkill();
+      }
+    });
+  }
+
+  setupSkills("skillsInputGeneral", "addSkillBtnGeneral", "skillsListGeneral");
+  setupSkills("skillsInputTech", "addSkillBtnTech", "skillsListTech");
+  setupSkills("skillsInputSoft", "addSkillBtnSoft", "skillsListSoft");
+});
+</script>
+</body>
+</html>
+

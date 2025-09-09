@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="CSS/signuppage.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+  <title>Signup</title>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <div class="brand">
+        <div class="logo">
+          <img src="logo.png" alt="Logo" />
+        </div>
+        <div class="company">
+          <h1>GET EMPLOYED</h1>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="login.html" class="btn-login">Login</a>
+      </div>
+    </nav>
+  </header>
+
+  <section>
+    <div class="flex items-center justify-center min-h-screen">
+      <div class="w-full max-w-sm p-6 shadow-2xl rounded-2xl">
+        <h2 class="text-2xl font-semibold text-center mb-6 text-gray-800">Sign Up</h2>
+
+        <form class="space-y-4">
+          <div class="w-full">
+            <label for="name">Full Name</label>
+            <input
+              id="name"
+              type="text"
+              placeholder="Enter your full name"
+              required
+              class="w-full"
+            />
+          </div>
+
+        <div class="w-full">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="Enter your email" required class="w-full" />
+            <button type="button" class="otp-btn" onclick="showOTP()">Send OTP</button>
+        </div>
+
+        <div class="w-full otp-section" id="otpSection">
+            <label for="otp">Enter OTP</label>
+            <input id="otp" type="text" placeholder="Enter the OTP" maxlength="6" class="w-full" />
+        </div>
+
+
+          <div class="w-full">
+            <label for="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              placeholder="Create a password"
+              required
+              class="w-full"
+            />
+          </div>
+
+          <div class="w-full">
+            <label for="confirm-password">Confirm Password</label>
+            <input
+              id="confirm-password"
+              type="password"
+              placeholder="Re-enter your password"
+              required
+              class="w-full"
+            />
+          </div>
+
+          <button type="submit" class="w-full py-2 rounded-lg">
+            Sign Up
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-links">
+        <ul>
+          <li><a href="#">ABOUT</a></li>
+          <li><a href="#">CONTACT</a></li>
+          <li><a href="#">CAREERS</a></li>
+          <li><a href="#">OUR PEOPLE</a></li>
+        </ul>
+      </div>
+      <div class="footer-lang">
+        <select>
+          <option>English</option>
+          <option>Hindi</option>
+          <option>Marathi</option>
+        </select>
+      </div>
+      <div class="footer-social">
+        <a href="#"><img src="footer/facebook.png" alt="facebook" /></a>
+        <a href="#"><img src="footer/instagram.png" alt="instagram" /></a>
+        <a href="#"><img src="footer/X.png" alt="X" /></a>
+        <a href="#"><img src="footer/youtube.png" alt="youtube" /></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 - Get Employed</p>
+      <div class="footer-links">
+        <a href="#">TERMS</a>
+        <a href="#">PRIVACY</a>
+        <a href="#">COOKIES</a>
+        <a href="#">SITEMAP</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function showOTP() {
+      document.getElementById("otpSection").classList.add("active");
+    }
+  </script>
+
+</body>
+
+</html>

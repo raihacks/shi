@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/staticpage1.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Inter:wght@400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>GET EMPOLYED</title>
+</head>
+
+<body>
+  <header>
+    <nav>
+  <div class="brand">
+    <div class="logo">
+      <a href="index.html" class="btn-logo"><img src="logo.png" alt="Logo" /></a>
+    </div>
+    <div class="company">
+      <a href="index.html" class="btn-brand"><h1>GET EMPLOYED</h1></a>
+    </div>
+  </div>
+    <div class="nav-links">
+    <a href="login.html" class="btn-login">Login</a>
+  </div>
+  <div class="nav-links">
+    <a href="signup.html" class="btn-login">Signup</a>
+  </div>
+</nav>
+  </header>
+
+    <section class="hero1">
+        <h1>
+        Opportunities That <br> 
+        Build Careers.<br>
+        Your Future,<br>
+        Our Recommendation.
+        </h1>
+        <h2>GET EMPLOYED</h2>   
+    </section>
+
+       <div class="hero-section">
+  <div class="hero-text">
+    <p>
+      Finding the right internship shouldn’t feel like searching for a needle in a haystack. 
+      With hundreds of listings on the PM Internship Scheme, many students, especially first-generation learners or those with limited digital exposure, end up confused, applying randomly or missing out altogether.<br>
+      That’s where our app steps in.<br>It’s your smart internship buddy that learns about your skills, interests, and aspirations, then matches you with the opportunities that truly fit. No more guesswork, no more missed chances, just the right internships right at your fingertips.
+      <br>Because every student deserves a fair shot at the future.
+    </p>
+  </div>
+
+  <div class="hero-image">
+    <img src="PMinternship.png" alt="PM Internship" />
+  </div>
+</div>
+
+    <section>
+        <h2 class="section-heading">Our opportunities are as Indian as chai and samosas.</h2>
+        <div class="companys">
+            <div class="item"><img src="" alt="item"></div>
+            <div class="item"><img src="" alt="item"></div>
+            <div class="item"><img src="" alt="item"></div>
+            <div class="item"><img src="" alt="item"></div>
+        </div>
+    </section>
+
+        <section class="success-slider">
+  <h2 class="section-heading">
+    Our success stories are as heartwarming as ghar ka khana.
+  </h2>
+
+  <div class="slider-container">
+    <div class="slide active">
+      <img src="proflie/profile1.png" alt="User 1" class="avatar" />
+      <p>Karthik’s college didn’t have placement support... First full-time tech job.</p>
+    </div>
+    <div class="slide">
+      <img src="proflie/proflie3.png" alt="User 2" class="avatar" />
+      <p>Priya found her dream internship in Data Science through our platform.</p>
+    </div>
+    <div class="slide">
+      <img src="proflie/proflie2.png" alt="User 3" class="avatar" />
+      <p>Arjun gained hands-on experience with a startup, boosting his resume.</p>
+    </div>
+    <div class="slide">
+      <img src="proflie/profile4.png" alt="User 4" class="avatar" />
+      <p>Neha’s first internship gave her industry exposure and confidence.</p>
+    </div>
+    <div class="slide">
+      <img src="proflie/profile.jpeg" alt="User 5" class="avatar" />
+      <p>Ravi transitioned from college to corporate smoothly with our help.</p>
+    </div>
+
+    <div class="hover-zone left"></div>
+    <div class="hover-zone right"></div>
+  </div>
+</section>
+    
+  <footer>
+    <div class="footer-content">
+      <div class="footer-links">
+        <ul>
+          <li><a href="#">ABOUT</a></li>
+          <li><a href="#">CONTACT</a></li>
+          <li><a href="#">CAREERS</a></li>
+          <li><a href="#">OUR PEOPLE</a></li>
+        </ul>
+      </div>
+      <div class="footer-lang">
+        <select>
+          <option>English</option>
+          <option>Hindi</option>
+          <option>Marathi</option>
+        </select>
+      </div>
+      <div class="footer-social">
+        <a href="#"><img src="footer/facebook.png" alt="facebook" /></a>
+        <a href="#"><img src="footer/instagram.png" alt="instagram" /></a>
+        <a href="#"><img src="footer/X.png" alt="X" /></a>
+        <a href="#"><img src="footer/youtube.png" alt="youtube" /></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 - Get Employed</p>
+      <div class="footer-links">
+        <a href="#">TERMS</a>
+        <a href="#">PRIVACY</a>
+        <a href="#">COOKIES</a>
+        <a href="#">SITEMAP</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const slides = document.querySelectorAll(".slide");
+  const leftZone = document.querySelector(".hover-zone.left");
+  const rightZone = document.querySelector(".hover-zone.right");
+  let current = 0;
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === index);
+    });
+  }
+
+  leftZone.addEventListener("mouseenter", () => {
+    current = (current - 1 + slides.length) % slides.length;
+    showSlide(current);
+  });
+
+  rightZone.addEventListener("mouseenter", () => {
+    current = (current + 1) % slides.length;
+    showSlide(current);
+  });
+
+  showSlide(current);
+});
+</script>
+
+
+</body>
+</html>
